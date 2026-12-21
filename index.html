@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lustre Card Co.</title>
+<meta name="claude:search" content="Trading card shop website. A dark display case with a lit featured card, then search, price buttons and a grid of cards for sale, a shelf of sold cards and a section for selling cards to the shop.">
+<meta name="description" content="Raw Pokémon cards, graded slabs and sealed boxes in Houston and surrounding areas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Lustre Card Co.">
+<meta property="og:description" content="Raw Pokémon cards, graded slabs and sealed boxes in Houston and surrounding areas.">
+<meta property="og:image" content="https://lustrecardco.com/share.jpg">
+<meta property="og:url" content="https://lustrecardco.com/">
+<link rel="icon" href="img/seal.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="logo" href="#home">LUSTRE</a><nav aria-label="Main"><a href="#shop">Shop</a><a href="#sold">Sold</a><a href="#sell">Sell to us</a></nav></header>
+<main>
+<section class="hero" id="home"><div class="beam"></div>
+<button class="spot" id="spot"><span class="tilt" id="tilt"></span></button>
+<div class="about"><div id="featured"></div><div class="picks" id="picks" role="group" aria-label="Featured cards"></div></div></section>
+
+<section class="shop" id="shop">
+<div class="find"><h2>Shop cards</h2><input id="q" type="search" placeholder="Search a card or set" aria-label="Search a card or set"></div>
+<div class="bar kinds" id="kinds" role="group" aria-label="Type"></div>
+<div class="bar" id="bar"><div class="bar" id="prices" role="group" aria-label="Price"></div>
+<select id="sort" aria-label="Sort"><option value="hi">Price, high to low</option><option value="lo">Price, low to high</option><option value="az">Name, A to Z</option></select></div>
+<p id="count" role="status">Loading cards</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="shelf" id="sold"><div class="top"><h2>Already sold</h2><button id="back" aria-label="Previous sold cards">‹</button><button id="more" aria-label="More sold cards">›</button></div><div class="row" id="row"></div></section>
+
+<section class="sell" id="sell"><div><div><h2>Have cards to sell?</h2><p>Send photos of the front and back. We buy raw cards, graded slabs and sealed boxes, one card or a whole collection.</p></div><div><a class="btn" id="photos" target="_blank" rel="noopener" href="https://m.me/Lustrecardco">Send us photos</a></div></div></section>
+</main>
+<footer><img src="img/seal.webp" alt="Lustre Card Co. seal"><div><p>Raw cards, slabs and sealed in Houston and surrounding areas.</p><p><a href="https://www.facebook.com/Lustrecardco" target="_blank" rel="noopener">Lustre Card Co. on Facebook</a></p><p class="fine">Every card for sale shows photos of the exact card you get. Sold cards may show a stock picture. Lustre Card Co. is not affiliated with The Pokémon Company or Nintendo.</p></div></footer>
+<nav class="tabs" aria-label="Quick links"><a href="#shop">Shop</a><a href="#sold">Sold</a><a href="#sell">Sell to us</a></nav>
+<dialog id="detail"></dialog>
+<script src="shop.js"></script>
+</body></html>
