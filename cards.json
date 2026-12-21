@@ -12,6 +12,7 @@
   {"id": "mep-56", "kind": "single", "name": "Torchic", "set": "Mega Evolution Promos", "number": "56", "condition": "Raw", "sold": true, "photos": ["img/mep-56.webp"]},
   {"id": "swshp-SWSH202", "kind": "single", "name": "Sylveon V", "set": "Sword & Shield Promos", "number": "SWSH202", "condition": "Raw", "sold": true, "photos": ["img/swshp-SWSH202.webp"]},
   {"id": "mep-73", "kind": "single", "name": "Mega Gengar ex", "set": "Mega Evolution Promos", "number": "73", "condition": "Raw", "sold": true, "photos": ["img/mep-73.webp"]},
+  {"id": "ex2-73", "kind": "single", "name": "Psyduck", "set": "EX Sandstorm", "number": "73/100", "condition": "Raw", "sold": true, "photos": ["img/ex2-73.webp"]},
   {"id": "swsh12tg-TG02", "kind": "slab", "name": "Milotic", "set": "Silver Tempest", "number": "TG02/TG30", "condition": "PSA 10", "sold": true, "photos": ["img/swsh12tg-TG02.webp"]},
   {"id": "swsh12pt5gg-GG44", "kind": "single", "name": "Mewtwo VSTAR", "set": "Crown Zenith", "number": "GG44/GG70", "condition": "Raw", "sold": true, "photos": ["img/swsh12pt5gg-GG44.webp"]},
   {"id": "me5-120", "kind": "single", "name": "Mega Darkrai ex", "set": "Pitch Black", "number": "120/084", "condition": "Raw", "sold": true, "photos": ["img/me5-120.webp"]},
