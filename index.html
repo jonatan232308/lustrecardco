@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Lustre Card Co.</title>
-<meta name="claude:search" content="Trading card shop website. A dark display case with a lit featured card, then search, price buttons and a grid of cards for sale, a shelf of sold cards and a section for selling cards to the shop.">
+<meta name="claude:search" content="Trading card shop website. An animated silver logo with four cards fanning out behind it, then search, price buttons and a grid of cards for sale, a shelf of sold cards and a section for selling cards to the shop.">
 <meta name="description" content="Raw Pokémon cards, graded slabs and sealed boxes in Houston and surrounding areas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Lustre Card Co.">
@@ -10,21 +10,32 @@
 <meta property="og:url" content="https://lustrecardco.com/">
 <link rel="icon" href="img/seal.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head><body>
-<header><a class="logo" href="#home">LUSTRE</a><nav aria-label="Main"><a href="#shop">Shop</a><a href="#sold">Sold</a><a href="#sell">Sell to us</a></nav></header>
+<header><nav aria-label="Main"><a href="#shop">Shop</a><a href="#sold">Sold</a><a href="#sell">Sell to us</a></nav></header>
 <main>
-<section class="hero" id="home"><div class="beam"></div>
-<button class="spot" id="spot"><span class="tilt" id="tilt"></span></button>
-<div class="about"><div id="featured"></div><div class="picks" id="picks" role="group" aria-label="Featured cards"></div></div></section>
+<section class="top-logo" id="home"><h1>Lustre Card Co.</h1>
+<div class="fanbox"><div id="fan"></div><div class="holder"><svg class="seal" viewBox="0 0 240 240" role="img" aria-label="Lustre Card Co.">
+<defs><path id="t1" d="M 20,120 A 100,100 0 0,1 220,120"/><path id="b1" d="M 12,120 A 108,108 0 0,0 228,120"/></defs>
+<circle class="ring" cx="120" cy="120" r="116" pathLength="1" fill="none" stroke="#c9ced8" stroke-width="2.5"/>
+<circle class="inner" cx="120" cy="120" r="86" pathLength="1" fill="none" stroke="#4a4f5c"/>
+<g class="around" font-family="Inter" font-size="12" font-weight="600" letter-spacing="4" fill="#b9bdc7" text-anchor="middle">
+<text><textPath href="#t1" startOffset="50%">RAW · SLABS · SEALED</textPath></text><text><textPath href="#b1" startOffset="50%">EST. 2026</textPath></text>
+<circle cx="16" cy="120" r="2.5" fill="#c9ced8"/><circle cx="224" cy="120" r="2.5" fill="#c9ced8"/></g>
+<path class="star" d="M120 70 L123 86 L139 89 L123 92 L120 108 L117 92 L101 89 L117 86 Z" fill="#c9ced8"/>
+<g class="name" text-anchor="middle"><text x="120" y="138" font-family="Cinzel" font-size="32" font-weight="700" letter-spacing="3" fill="#e7e9ee">LUSTRE</text>
+<rect x="82" y="148" width="76" height="1.5" fill="#c9ced8"/><text x="120" y="166" font-family="Inter" font-size="10" letter-spacing="4" fill="#b9bdc7">CARD CO.</text></g></svg><i class="shine"></i></div></div>
+<p class="line">Raw cards, slabs and sealed in Houston and surrounding areas.</p>
+<div class="go"><a class="btn" href="#shop">Shop cards</a><a class="btn line-btn" href="#sell">Sell to us</a></div></section>
 
 <section class="shop" id="shop">
 <div class="find"><h2>Shop cards</h2><input id="q" type="search" placeholder="Search a card or set" aria-label="Search a card or set"></div>
 <div class="bar kinds" id="kinds" role="group" aria-label="Type"></div>
 <div class="bar" id="bar"><div class="bar" id="prices" role="group" aria-label="Price"></div>
-<select id="sort" aria-label="Sort"><option value="hi">Price, high to low</option><option value="lo">Price, low to high</option><option value="az">Name, A to Z</option></select></div>
+<div class="sel"><select id="set" aria-label="Set" hidden><option value="">All sets</option></select><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="hi">Price, high to low</option><option value="lo">Price, low to high</option><option value="az">Name, A to Z</option></select></div></div>
 <p id="count" role="status">Loading cards</p>
 <div class="grid" id="grid"></div>
+<button class="btn" id="next" hidden>Show more cards</button>
 </section>
 
 <section class="shelf" id="sold"><div class="top"><h2>Already sold</h2><button id="back" aria-label="Previous sold cards">‹</button><button id="more" aria-label="More sold cards">›</button></div><div class="row" id="row"></div></section>
@@ -34,5 +45,5 @@
 <footer><img src="img/seal.webp" alt="Lustre Card Co. seal"><div><p>Raw cards, slabs and sealed in Houston and surrounding areas.</p><p><a href="https://www.facebook.com/Lustrecardco" target="_blank" rel="noopener">Lustre Card Co. on Facebook</a></p><p class="fine">Every card for sale shows photos of the exact card you get. Sold cards may show a stock picture. Lustre Card Co. is not affiliated with The Pokémon Company or Nintendo.</p></div></footer>
 <nav class="tabs" aria-label="Quick links"><a href="#shop">Shop</a><a href="#sold">Sold</a><a href="#sell">Sell to us</a></nav>
 <dialog id="detail"></dialog>
-<script src="shop.js"></script>
+<script src="shop.js?v=2"></script>
 </body></html>

@@ -1,11 +1,12 @@
 // Cards live in cards.json, one line per card:
-//   kind: "single", "slab" or "sealed"    spotlight: true puts it under the light    sold: true moves it to the sold shelf
+//   kind: "single", "slab" or "sealed"    added: the day it went up, newest shows first
+//   sold: true moves it to the sold shelf    note: anything a buyer should know about the condition
+//   spotlight: true pins it in the fan at the top. Open spots go to the most expensive cards.
 //   photos: front first, then back and close-ups
-
-//   note: anything a buyer should know about the condition
 
 // The Facebook Page's username. Message buttons open Messenger to this Page.
 const FACEBOOK = "Lustrecardco";
+const PER_PAGE = 24;
 
 {
   const $ = id => document.getElementById(id);
@@ -15,53 +16,52 @@ const FACEBOOK = "Lustrecardco";
   const cost = c => c.sold ? "Sold" : "$" + c.price;
   const KINDS = [["All", null], ["Singles", "single"], ["Slabs", "slab"], ["Sealed", "sealed"]];
   const PRICES = [["Any price", 0, Infinity], ["Under $25", 0, 25], ["$25 to $50", 25, 50], ["$50 to $100", 50, 100], ["$100 and up", 100, Infinity]];
-  let cards = [], kind = 0, price = 0, lit = null;
+  const SORTS = {
+    new: (a, b) => (b.added || "").localeCompare(a.added || "") || b.price - a.price,
+    hi: (a, b) => b.price - a.price,
+    lo: (a, b) => a.price - b.price,
+    az: (a, b) => a.name.localeCompare(b.name),
+  };
+  let cards = [], kind = 0, price = 0, room = PER_PAGE;
 
   // Messenger link with the words already typed in
   const messenger = words => `https://m.me/${FACEBOOK}?text=${encodeURIComponent(words)}`;
 
-  // ---- the lit card
-  const light = c => {
-    lit = c;
-    $("tilt").innerHTML = pic(c);
-    $("spot").setAttribute("aria-label", "See " + c.name);
-    $("featured").innerHTML = `<h1>${esc(c.name)}</h1><p class="what">${esc(c.set)} ${esc(c.number)}<br>${esc(c.condition)}</p><p class="cost">${cost(c)}</p><button class="btn" data-card="${esc(c.id)}">See this card</button>`;
-    document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === c.id));
+  // ---- the four cards behind the logo, best one in front
+  const fan = stock => {
+    const four = stock.slice().sort((a, b) => !!b.spotlight - !!a.spotlight || b.price - a.price).slice(0, 4).reverse();
+    $("fan").innerHTML = four.map((c, i) => `<button data-card="${esc(c.id)}" style="--i:${i - (four.length - 1) / 2}">${small(c)}</button>`).join("");
   };
-  $("spot").onclick = () => lit && open(lit.id);
-  $("picks").onclick = e => {
-    const b = e.target.closest("[data-pick]");
-    if (b) light(cards.find(c => c.id === b.dataset.pick));
-  };
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    $("spot").addEventListener("pointermove", e => {
-      const b = $("spot").getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-      $("tilt").style.cssText = `--ry:${(x - .5) * 26}deg;--rx:${(.5 - y) * 18}deg;--px:${x * 100}%;--py:${y * 100}%`;
-    });
-    $("spot").addEventListener("pointerleave", () => $("tilt").removeAttribute("style"));
-  }
 
   // ---- shop
   const press = (box, on) => [...$(box).children].forEach((b, i) => b.setAttribute("aria-pressed", i === on));
   const draw = () => {
-    const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), s = $("sort").value, k = KINDS[kind][1];
+    const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), k = KINDS[kind][1], set = $("set").value;
     const ofKind = cards.filter(c => !c.sold && (!k || c.kind === k));
-    const list = ofKind.filter(c => c.price >= PRICES[price][1] && c.price < PRICES[price][2])
+    const list = ofKind.filter(c => c.price >= PRICES[price][1] && c.price < PRICES[price][2] && (!set || c.set === set))
       .filter(c => words.every(w => `${c.name} ${c.set} ${c.number} ${c.condition}`.toLowerCase().includes(w)))
-      .sort((a, b) => s === "az" ? a.name.localeCompare(b.name) : s === "hi" ? b.price - a.price : a.price - b.price);
+      .sort(SORTS[$("sort").value]);
     press("kinds", kind);
     press("prices", price);
-    $("count").textContent = list.length ? `${list.length} ${list.length === 1 ? "card" : "cards"}` : "";
+    $("count").textContent = !list.length ? "" : list.length > room ? `Showing ${room} of ${list.length} cards` : `${list.length} ${list.length === 1 ? "card" : "cards"}`;
+    $("next").hidden = list.length <= room;
     $("grid").style.display = list.length ? "" : "block";
     $("grid").innerHTML = list.length
-      ? list.map(c => `<button data-card="${esc(c.id)}"><span class="pic">${small(c)}</span><b>${cost(c)}</b><span class="t">${esc(c.name)}</span><span class="s">${esc(c.set)} ${esc(c.number)}<br>${esc(c.condition)}</span></button>`).join("")
-      : `<p class="none">${ofKind.length ? "No cards match. Try another price or a shorter name." : `No ${KINDS[kind][0].toLowerCase()} in stock today. Message us with what you want and we'll look for it.`}</p>`;
+      ? list.slice(0, room).map(c => `<button data-card="${esc(c.id)}"><span class="pic">${small(c)}</span><b>${cost(c)}</b><span class="t">${esc(c.name)}</span><span class="s">${esc(c.set)} ${esc(c.number)}<br>${esc(c.condition)}</span></button>`).join("")
+      : `<p class="none">${ofKind.length ? "No cards match. Try another price, set or a shorter name." : `No ${KINDS[kind][0].toLowerCase()} in stock today. Message us with what you want and we'll look for it.`}</p>`;
   };
+  const fresh = () => { room = PER_PAGE; draw(); }; // a new search starts from the first 24 again
   $("kinds").innerHTML = KINDS.map(x => `<button>${x[0]}</button>`).join("");
   $("prices").innerHTML = PRICES.map(x => `<button>${x[0]}</button>`).join("");
-  $("kinds").onclick = e => { const i = [...$("kinds").children].indexOf(e.target); if (i >= 0) { kind = i; draw(); } };
-  $("prices").onclick = e => { const i = [...$("prices").children].indexOf(e.target); if (i >= 0) { price = i; draw(); } };
-  $("q").oninput = $("sort").onchange = () => draw();
+  $("kinds").onclick = e => { const i = [...$("kinds").children].indexOf(e.target); if (i >= 0) { kind = i; fresh(); } };
+  $("prices").onclick = e => { const i = [...$("prices").children].indexOf(e.target); if (i >= 0) { price = i; fresh(); } };
+  $("q").oninput = $("sort").onchange = $("set").onchange = fresh;
+  $("next").onclick = () => {
+    const first = room;
+    room += PER_PAGE;
+    draw();
+    $("grid").children[first]?.focus({ preventScroll: true });
+  };
 
   // ---- one card up close. Each card has its own link: lustrecardco.com/#card-id
   const box = $("detail");
@@ -102,17 +102,18 @@ const FACEBOOK = "Lustrecardco";
   $("more").onclick = () => $("row").scrollBy({ left: $("row").clientWidth * .7, behavior: "smooth" });
   $("photos").href = messenger("Hi, I have cards to sell. Here are my photos.");
 
-  fetch("cards.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => {
+  // always ask for the newest list, so a sold card never looks for sale
+  fetch("cards.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => {
     cards = list;
     const sold = cards.filter(c => c.sold), stock = cards.filter(c => !c.sold);
-    const stars = stock.filter(c => c.spotlight).slice(0, 4);
-    if (!stars.length) stars.push(...stock.slice().sort((a, b) => b.price - a.price).slice(0, 4));
-    $("picks").innerHTML = stars.length > 1 ? stars.map(c => `<button data-pick="${esc(c.id)}" aria-label="${esc(c.name)}">${small(c)}</button>`).join("") : "";
-    if (stars.length) light(stars[0]); else $("home").hidden = true;
+    fan(stock);
     $("sold").hidden = !sold.length;
     document.querySelectorAll('a[href="#sold"]').forEach(a => { a.hidden = !sold.length; });
-    // only offer price ranges that have something in them
+    // only offer price ranges and sets that have something in them
     [...$("prices").children].forEach((b, i) => { b.hidden = i > 0 && !stock.some(c => c.price >= PRICES[i][1] && c.price < PRICES[i][2]); });
+    const sets = [...new Set(stock.map(c => c.set))].sort((a, b) => a.localeCompare(b));
+    $("set").insertAdjacentHTML("beforeend", sets.map(s => `<option value="${esc(s)}">${esc(s)} (${stock.filter(c => c.set === s).length})</option>`).join(""));
+    $("set").hidden = sets.length < 2;
     $("row").innerHTML = sold.map(c => `<button data-card="${esc(c.id)}"><span class="t">${esc(c.name)}</span><span class="s">${esc(c.condition)}</span>${small(c)}</button>`).join("");
     draw();
     route();
