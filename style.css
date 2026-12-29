@@ -88,6 +88,12 @@ select{height:46px;padding:0 12px;border:1px solid #6a7182;border-radius:3px;bac
 .sell h2{font-size:clamp(30px,4.4vw,46px)}
 .sell p{margin-top:12px;max-width:52ch;font-size:18px}
 .sell .btn{background:var(--black);color:#fff}
+.sell .line-btn{background:none;color:var(--black);border:1px solid var(--black)}
+.ask{display:flex;flex-wrap:wrap;gap:10px}
+.ask .btn{flex:1 1 200px}
+.num{flex-basis:100%;margin-top:4px;font-size:15px}
+.sell .num{font-size:15px;margin-top:4px}
+.sell .ask .btn{flex-basis:100%}
 footer{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;align-items:center;max-width:1240px;margin:auto;padding:48px var(--pad)}
 .fine{color:var(--grey);font-size:14px;max-width:70ch;margin-top:8px}
 .tabs{display:none}

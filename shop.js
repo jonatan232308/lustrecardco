@@ -6,6 +6,8 @@
 
 // The Facebook Page's username. Message buttons open Messenger to this Page.
 const FACEBOOK = "Lustrecardco";
+// The business text number (Google Voice). Text buttons open the phone's texting app to it.
+const PHONE = "+19364631065";
 const PER_PAGE = 24;
 
 {
@@ -26,6 +28,8 @@ const PER_PAGE = 24;
 
   // Messenger link with the words already typed in
   const messenger = words => `https://m.me/${FACEBOOK}?text=${encodeURIComponent(words)}`;
+  // Text link with the words already typed in ("?&body=" works on iPhone and Android)
+  const text = words => `sms:${PHONE}?&body=${encodeURIComponent(words)}`;
 
   // ---- the four cards behind the logo, best one in front
   const fan = stock => {
@@ -70,7 +74,8 @@ const PER_PAGE = 24;
     const sides = c.photos.length > 1 ? `<div class="sides">${c.photos.map((_, i) => `<button data-side="${i}">${["Front", "Back"][i] || "Photo " + (i + 1)}</button>`).join("")}</div>` : "";
     box.innerHTML = `<button class="x">Close</button><div><div class="photos">${c.photos.map((_, i) => pic(c, i)).join("")}</div>${sides}</div>
       <div><h2>${esc(c.name)}</h2><p>${esc(c.set)} ${esc(c.number)}<br>${esc(c.condition)}</p>${c.note ? `<p>${esc(c.note)}</p>` : ""}<p class="cost">${cost(c)}</p>
-      <a class="btn" target="_blank" rel="noopener" href="${esc(messenger(words))}">${c.sold ? "Find me one like it" : "Message us to buy"}</a></div>`;
+      <div class="ask"><a class="btn" href="${esc(text(words))}">${c.sold ? "Text us to find one" : "Text us to buy"}</a><a class="btn line-btn" target="_blank" rel="noopener" href="${esc(messenger(words))}">Facebook Messenger</a></div>
+      <p class="num">Or text (936) 463-1065</p></div>`;
     const strip = box.querySelector(".photos");
     const mark = () => box.querySelectorAll("[data-side]").forEach((b, i) => b.setAttribute("aria-pressed", i === Math.round(strip.scrollLeft / (strip.clientWidth + 12))));
     strip.onscroll = mark;
@@ -100,7 +105,8 @@ const PER_PAGE = 24;
   // ---- sold shelf and selling to us
   $("back").onclick = () => $("row").scrollBy({ left: -$("row").clientWidth * .7, behavior: "smooth" });
   $("more").onclick = () => $("row").scrollBy({ left: $("row").clientWidth * .7, behavior: "smooth" });
-  $("photos").href = messenger("Hi, I have cards to sell. Here are my photos.");
+  $("photos").href = text("Hi, I have cards to sell. Here are my photos.");
+  $("photos-fb").href = messenger("Hi, I have cards to sell. Here are my photos.");
 
   // always ask for the newest list, so a sold card never looks for sale
   fetch("cards.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => {
